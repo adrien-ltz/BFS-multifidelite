@@ -1,0 +1,128 @@
+# =============================================================================
+#  .gitignore — Projet CFD Multi-fidélité BFS · OpenFOAM 11
+# =============================================================================
+
+# ─── Résultats de calcul OpenFOAM (gros volumes) ─────────────────────────────
+# Dossiers de temps (champs calculés)
+[0-9]*/
+[0-9]*/[0-9]*/
+
+# Sauf le dossier initial 0/ (conditions aux limites → à versionner)
+!0/
+!0.orig/
+
+# Décomposition parallèle
+processor*/
+
+# Résultats postProcessing générés automatiquement
+postProcessing/
+
+# Maillages générés (constant/polyMesh peut être lourd)
+constant/polyMesh/points
+constant/polyMesh/faces
+constant/polyMesh/owner
+constant/polyMesh/neighbour
+constant/polyMesh/boundary
+constant/polyMesh/cellZones
+constant/polyMesh/faceZones
+constant/polyMesh/pointZones
+
+# Logs de calcul (volumineux)
+logs/
+*.log
+
+# Fichiers de restart / sauvegarde intermédiaire
+*.foam.bak
+
+# ─── Fichiers temporaires OpenFOAM ───────────────────────────────────────────
+foam.OpenFOAM
+*.OpenFOAM
+paraFoam.OpenFOAM
+
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─── Jupyter ─────────────────────────────────────────────────────────────────
+.jupyter/
+nbconvert_*.html
+
+# ─── Conda ───────────────────────────────────────────────────────────────────
+.conda/
+
+# ─── macOS ───────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*.swo
+
+# ─── Éditeurs ────────────────────────────────────────────────────────────────
+.vscode/settings.json.bak
+*.orig
+*~
+
+# ─── Données lourdes / binaires ──────────────────────────────────────────────
+*.vtk
+*.vtu
+*.vtp
+*.pvd
+*.stl
+*.obj
+*.ply
+*.cgns
+
+# ─── Résultats compilés / archives ───────────────────────────────────────────
+*.tar.gz
+*.zip
+*.7z
+
+# ─── Fichiers à TOUJOURS versionner (forcer l'inclusion) ─────────────────────
+# Conditions initiales et limites
+!0/
+!0.orig/
+
+# Dictionnaires système (configuration du calcul)
+!system/
+!system/*
+
+# Propriétés physiques
+!constant/transportProperties
+!constant/turbulenceProperties
+!constant/LESProperties
+!constant/RASProperties
+!constant/thermophysicalProperties
+
+# Scripts
+!scripts/
+!scripts/*.sh
+!scripts/*.py
+
+# Documentation
+!SETUP.md
+!README.md
+!*.md
+
+# Données expérimentales / DNS (petits CSV)
+!data/
+!data/*.csv
+
+# ─── Note sur les PDFs de références ─────────────────────────────────────────
+# Les PDFs des articles sont dans le dossier `references/` du projet Cowork,
+# pas dans le repo Git (droits d'auteur). Lister les références dans un
+# fichier references/README.md ou references/bibliography.bib à la place.
+references/
+!references/README.md
+!references/bibliography.bib
